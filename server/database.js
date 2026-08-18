@@ -3,7 +3,11 @@ const path = require('path');
 const bcrypt = require('bcryptjs');
 const fs = require('fs');
 
-const dbPath = path.resolve(__dirname, 'doctor_appointment.db');
+const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const dbPath = isServerless
+  ? path.join('/tmp', 'doctor_appointment.db')
+  : path.resolve(__dirname, 'doctor_appointment.db');
+
 const db = new sqlite3.Database(dbPath);
 
 // Helper wrapper for async/await SQLite operations

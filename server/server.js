@@ -50,4 +50,10 @@ async function start() {
   }
 }
 
-start();
+if (require.main === module) {
+  start();
+}
+
+module.exports = app;
+module.exports.start = start;
+module.exports.initializeDatabase = initializeDatabase;
